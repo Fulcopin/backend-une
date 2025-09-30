@@ -1,0 +1,69 @@
+const Sequelize = require('sequelize');
+module.exports = function(sequelize, DataTypes) {
+  return sequelize.define('syllabi', {
+    id: {
+      autoIncrement: true,
+      type: DataTypes.BIGINT,
+      allowNull: false,
+      primaryKey: true
+    },
+    nombre: {
+      type: DataTypes.STRING(255),
+      allowNull: false
+    },
+    periodo: {
+      type: DataTypes.STRING(100),
+      allowNull: false
+    },
+    materias: {
+      type: DataTypes.STRING(150),
+      allowNull: false
+    },
+    datos_syllabus: {
+      type: DataTypes.JSONB,
+      allowNull: false
+    },
+    usuario_id: {
+      type: DataTypes.BIGINT,
+      allowNull: true,
+      references: {
+        model: 'usuarios',
+        key: 'id'
+      }
+    }
+  }, {
+    sequelize,
+    tableName: 'syllabi',
+    schema: 'public',
+    hasTrigger: true,
+    timestamps: true,
+    paranoid: true,
+    indexes: [
+      {
+        name: "idx_syllabi_materias",
+        fields: [
+          { name: "materias" },
+        ]
+      },
+      {
+        name: "idx_syllabi_periodo",
+        fields: [
+          { name: "periodo" },
+        ]
+      },
+      {
+        name: "idx_syllabi_usuario_id",
+        fields: [
+          { name: "usuario_id" },
+        ]
+      },
+      {
+        name: "syllabi_pkey",
+        unique: true,
+        fields: [
+          { name: "id" },
+        ]
+      },
+    ]
+  });
+};
